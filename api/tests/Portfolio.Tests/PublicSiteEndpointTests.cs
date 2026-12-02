@@ -103,7 +103,8 @@ public class PublicSiteEndpointTests : IAsyncLifetime
         var bornin2 = site.Projects.Single(p => p.Slug == "bornin2");
         Assert.Equal("In progress", bornin2.Status);
         Assert.Equal(["69.8 vs 70.3", "3.5% vs 3.8%", "185"], bornin2.Details!.Results.Select(r => r.Value));
-        Assert.Empty(bornin2.Details.Links);
+        Assert.Equal("https://bornin2.com", Assert.Single(bornin2.Details.Links).Url);
+        Assert.Null(bornin2.Details.LinksNote);
     }
 
     [Fact]
@@ -221,5 +222,40 @@ public class PublicSiteEndpointTests : IAsyncLifetime
         var ebruli = Assert.Single(site!.Projects, p => p.Slug == "ebruli-butik");
         Assert.Equal("Live", ebruli.Status);
         Assert.Equal("https://ebruli-butik.vercel.app", ebruli.Details!.Links[0].Url);
+    }
+
+    [Fact]
+    public async Task Migration_links_bornin2_on_an_older_database()
+    {
+        await _factory.WithDbAsync(async db =>
+        {
+            await db.GetService<IMigrator>().MigrateAsync("20261117160000_FixLinkedInHandle");
+            await db.Database.MigrateAsync();
+        });
+
+        var site = await _factory.CreateClient().GetFromJsonAsync<SiteDto>("/api/public/site");
+
+        var bornin2 = Assert.Single(site!.Projects, p => p.Slug == "bornin2");
+        var link = Assert.Single(bornin2.Details!.Links);
+        Assert.Equal("Play at bornin2.com", link.Label);
+        Assert.Equal("https://bornin2.com", link.Url);
+        Assert.Null(bornin2.Details.LinksNote);
+    }
+
+    [Fact]
+    public async Task Migration_keeps_a_bornin2_link_set_by_hand()
+    {
+        await _factory.WithDbAsync(async db =>
+        {
+            await db.GetService<IMigrator>().MigrateAsync("20261117160000_FixLinkedInHandle");
+            await db.Database.ExecuteSqlRawAsync(
+                """UPDATE "Projects" SET "Details" = jsonb_set("Details", '{Links}', '[{"Label": "Play", "Url": "https://example.com"}]'::jsonb) WHERE "Slug" = 'bornin2'""");
+            await db.Database.MigrateAsync();
+        });
+
+        var site = await _factory.CreateClient().GetFromJsonAsync<SiteDto>("/api/public/site");
+
+        var bornin2 = Assert.Single(site!.Projects, p => p.Slug == "bornin2");
+        Assert.Equal("https://example.com", Assert.Single(bornin2.Details!.Links).Url);
     }
 }
