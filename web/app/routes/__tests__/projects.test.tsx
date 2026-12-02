@@ -79,7 +79,7 @@ describe("Projects page", () => {
       );
     });
 
-    it("shows bornin2 as in progress, with details but no public link", async () => {
+    it("shows bornin2 as in progress, with a link to bornin2.com", async () => {
       await renderProjects();
       const card = screen.getByRole("article", { name: "bornin2" });
       expect(within(card).getByText("In progress")).toBeTruthy();
@@ -87,8 +87,10 @@ describe("Projects page", () => {
 
       const dialog = await screen.findByRole("dialog", { name: "bornin2" });
       expect(within(dialog).getByText("69.8 vs 70.3")).toBeTruthy();
-      expect(within(dialog).getByText("A public version is coming soon.")).toBeTruthy();
-      expect(within(dialog).queryByRole("link", { name: /↗/ })).toBeNull();
+      expect(within(dialog).getByRole("link", { name: "Play at bornin2.com ↗" }).getAttribute("href")).toBe(
+        "https://bornin2.com",
+      );
+      expect(within(dialog).queryByText("A public version is coming soon.")).toBeNull();
     });
 
     it("shows the card image and the screenshots when a project has them", async () => {
