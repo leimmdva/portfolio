@@ -248,8 +248,9 @@ public class PublicSiteEndpointTests : IAsyncLifetime
         await _factory.WithDbAsync(async db =>
         {
             await db.GetService<IMigrator>().MigrateAsync("20261117160000_FixLinkedInHandle");
+            // Braces are doubled because ExecuteSqlRawAsync reads {0}-style parameters.
             await db.Database.ExecuteSqlRawAsync(
-                """UPDATE "Projects" SET "Details" = jsonb_set("Details", '{Links}', '[{"Label": "Play", "Url": "https://example.com"}]'::jsonb) WHERE "Slug" = 'bornin2'""");
+                """UPDATE "Projects" SET "Details" = jsonb_set("Details", '{{Links}}', '[{{"Label": "Play", "Url": "https://example.com"}}]'::jsonb) WHERE "Slug" = 'bornin2'""");
             await db.Database.MigrateAsync();
         });
 
