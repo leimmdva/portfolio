@@ -22,7 +22,8 @@ describe("localizeSite", () => {
     expect(bornin2.tags).toContain("Dünya Bankası verisi");
     expect(bornin2.details?.results.map((r) => r.value)).toEqual(["69.8 vs 70.3", "3.5% vs 3.8%", "185"]);
     expect(bornin2.details?.results[2].label).toBe("Ülke");
-    expect(bornin2.details?.linksNote).toBe("Herkese açık sürüm yakında.");
+    expect(bornin2.details?.links).toEqual([{ label: "bornin2.com'da oyna", url: "https://bornin2.com" }]);
+    expect(bornin2.details?.linksNote).toBeUndefined();
   });
 
   it("translates image alt texts and keeps the image paths", () => {

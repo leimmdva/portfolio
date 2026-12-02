@@ -192,8 +192,7 @@ export const site: SiteContent = {
           "Python script that turns World Bank WDI data (CC BY 4.0) into the game's tables",
         ],
         stack: ["TypeScript", "esbuild", "Python", "World Bank WDI", "localStorage"],
-        links: [],
-        linksNote: "A public version is coming soon.",
+        links: [{ label: "Play at bornin2.com", url: "https://bornin2.com" }],
         results: [
           { value: "69.8 vs 70.3", label: "Life expectancy: simulated vs. real" },
           { value: "3.5% vs 3.8%", label: "Deaths before age 5: simulated vs. real" },

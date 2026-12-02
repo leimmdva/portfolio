@@ -156,8 +156,7 @@ public static class InitialContent
                 "Python script that turns World Bank WDI data (CC BY 4.0) into the game's tables",
             ],
             Stack = ["TypeScript", "esbuild", "Python", "World Bank WDI", "localStorage"],
-            Links = [],
-            LinksNote = "A public version is coming soon.",
+            Links = [new() { Label = "Play at bornin2.com", Url = "https://bornin2.com" }],
             Results =
             [
                 new() { Value = "69.8 vs 70.3", Label = "Life expectancy: simulated vs. real" },

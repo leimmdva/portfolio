@@ -107,7 +107,7 @@ export const siteTr: SiteText = {
           "Seninle birlikte yaşlanan karakter portreleri, açık ve koyu tema, mobil düzen ve tarayıcıda kayıt",
           "Dünya Bankası WDI verisini (CC BY 4.0) oyunun tablolarına çeviren bir Python betiği",
         ],
-        linksNote: "Herkese açık sürüm yakında.",
+        links: ["bornin2.com'da oyna"],
         screenshots: [
           "27 yaşında bir hayat: durum çubukları, piksel sahne ve hayat kaydı",
           "5 yaşında bir seçim: ilk kitaplar",
