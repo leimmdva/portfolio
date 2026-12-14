@@ -22,10 +22,10 @@ describe("logo", () => {
   });
 
   it("sets a light and a dark favicon and an apple touch icon that all exist", () => {
-    const tags = links();
+    const tags = links() as { rel: string; href: string; media?: string }[];
     const icons = tags.filter((t) => t.rel === "icon");
     expect(icons.map((t) => t.media)).toEqual([undefined, "(prefers-color-scheme: dark)"]);
     expect(tags.some((t) => t.rel === "apple-touch-icon")).toBe(true);
-    for (const t of tags) expect(existsSync(publicFile(t.href!))).toBe(true);
+    for (const t of tags) expect(existsSync(publicFile(t.href))).toBe(true);
   });
 });
