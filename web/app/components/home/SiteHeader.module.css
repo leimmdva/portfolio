@@ -45,6 +45,9 @@
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font: var(--text-logo);
   text-decoration: none;
   transform-origin: left center;
@@ -53,6 +56,19 @@
 
 .header[data-scrolled] .logo {
   transform: scale(0.85);
+}
+
+/* Leyla's logo next to her name; the image is decorative, the name stays the link's text. */
+.mark {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+
+@media (max-width: 480px) {
+  .mark {
+    height: 40px;
+  }
 }
 
 .links {
