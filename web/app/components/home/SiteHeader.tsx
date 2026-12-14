@@ -20,7 +20,15 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
       <div className="container">
       <div className={styles.bar}>
         <a className={styles.logo} href="#top">
-          {name}
+          <img
+            className={styles.mark}
+            src="/brand/logo-light-header.webp"
+            alt=""
+            width={131}
+            height={112}
+            decoding="async"
+          />
+          <span>{name}</span>
         </a>
 
         <nav aria-label={ui.mainNav} className={styles.links}>
