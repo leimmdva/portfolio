@@ -49,6 +49,7 @@
   align-items: center;
   gap: 10px;
   font: var(--text-logo);
+  white-space: nowrap;
   text-decoration: none;
   transform-origin: left center;
   transition: transform 0.3s ease;
@@ -66,6 +67,11 @@
 }
 
 @media (max-width: 480px) {
+  .logo {
+    gap: 8px;
+    font-size: 20px;
+  }
+
   .mark {
     height: 40px;
   }
@@ -202,5 +208,15 @@
   .logo,
   .links a::after {
     transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 17px;
+  }
+
+  .mark {
+    height: 34px;
   }
 }
