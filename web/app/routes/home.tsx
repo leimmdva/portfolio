@@ -12,7 +12,7 @@ import { Contact } from "~/components/home/Contact";
 import { SiteFooter } from "~/components/home/SiteFooter";
 import { useReveal } from "~/hooks/useReveal";
 import aboutStyles from "~/components/home/About.module.css";
-import { SITE_URL, socialMeta } from "~/seo";
+import { SITE_URL, socialMeta, websiteJsonLd } from "~/seo";
 
 // Runs once at build time while the page is pre-rendered (ssr: false), never in the browser.
 export async function loadHome(locale: Locale) {
@@ -36,6 +36,7 @@ export function meta({ loaderData: { locale, site } }: Route.MetaArgs) {
     ...socialMeta({ title: site.name, description: site.lead, path: HOME_PATH[locale], locale, siteName: site.name }),
     ...LOCALES.map((l) => ({ tagName: "link", rel: "alternate", hrefLang: l, href: `${SITE_URL}${HOME_PATH[l]}` })),
     { tagName: "link", rel: "canonical", href: `${SITE_URL}${HOME_PATH[locale]}` },
+    websiteJsonLd(site.name),
   ];
 }
 

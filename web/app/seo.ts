@@ -32,3 +32,18 @@ export function socialMeta({ title, description, path, locale, siteName }: Socia
     { name: "twitter:description", content: description },
   ];
 }
+
+/**
+ * schema.org WebSite data. Google reads the site name it shows above search results from here,
+ * so it stops falling back to the domain's old "Your Site Title".
+ */
+export function websiteJsonLd(siteName: string) {
+  return {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: siteName,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
