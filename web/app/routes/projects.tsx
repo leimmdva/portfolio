@@ -2,9 +2,8 @@ import type { Route } from "./+types/projects";
 import { loadHome } from "./home";
 import { HOME_PATH, LOCALES, LocaleProvider, PROJECTS_PATH, useLocale, useUi } from "~/i18n/ui";
 import { ProjectsBrowser } from "~/components/home/Projects";
+import { SITE_URL, socialMeta } from "~/seo";
 import styles from "./projects.module.css";
-
-const SITE_URL = "https://leylammdva.com";
 
 // Same build-time content as the home page.
 export function loader() {
@@ -17,10 +16,11 @@ export function shouldRevalidate() {
 }
 
 export function meta({ loaderData: { locale, site } }: Route.MetaArgs) {
-  const title = locale === "tr" ? "Projeler" : "Projects";
+  const title = `${locale === "tr" ? "Projeler" : "Projects"} · ${site.name}`;
   return [
-    { title: `${title} · ${site.name}` },
+    { title },
     { name: "description", content: site.lead },
+    ...socialMeta({ title, description: site.lead, path: PROJECTS_PATH[locale], locale, siteName: site.name }),
     ...LOCALES.map((l) => ({ tagName: "link", rel: "alternate", hrefLang: l, href: `${SITE_URL}${PROJECTS_PATH[l]}` })),
     { tagName: "link", rel: "canonical", href: `${SITE_URL}${PROJECTS_PATH[locale]}` },
   ];
