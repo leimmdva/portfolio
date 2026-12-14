@@ -13,6 +13,19 @@ import { localeFromPath } from "~/i18n/ui";
 import type { Route } from "./+types/root";
 import "./app.css";
 
+// Leyla's logo as the tab icon: the pink version for light browser themes, the lilac one for dark.
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-light-32.png" },
+  {
+    rel: "icon",
+    type: "image/png",
+    sizes: "32x32",
+    href: "/favicon-dark-32.png",
+    media: "(prefers-color-scheme: dark)",
+  },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   return (
